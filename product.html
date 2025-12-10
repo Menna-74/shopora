@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Info</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="logo">
+        <img src="images/icons/Logo.png" class="logo-icon" alt="logo" />
+      </a>
+      <div class="search">
+        <input
+          type="text"
+          placeholder="Search products, brands, categories..."
+        />
+        <img
+          src="images/icons/search-icon1.jpeg"
+          class="search-icon"
+          alt="search-icon"
+        />
+      </div>
+      <div class="nav-links-cont">
+        <img
+          src="images/icons/menu-toggle.png"
+          alt="menu-toggle"
+          class="toggle"
+        />
+
+        <div class="nav-links">
+          <a href="cart.html" class="cart-icon-cont">
+            <img
+              src="images/icons/cart-icon.jpeg"
+              alt="cart"
+              class="cart-icon"
+            />
+            <div class="cart-element">
+              Cart <span class="cart-value"></span>
+            </div>
+          </a>
+          <a href="orders.html" class="orders-icon-cont">
+            <img
+              src="images/icons/orders.jpeg"
+              alt="orders"
+              class="orders-icon"
+            />
+            <div class="orders">Orders <span class="orders-value"></span></div>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <script>
+      const toggle = document.querySelector(".toggle");
+      const navLinks = document.querySelector(".nav-links");
+      const links = document.querySelectorAll(".nav-links a");
+      toggle.addEventListener("click", () => {
+        const isHidden = window.getComputedStyle(navLinks).display === "none";
+        navLinks.style.display = isHidden ? "flex" : "none";
+        navLinks.style.flexDirection = "column";
+        navLinks.style.position = "absolute";
+        navLinks.style.top = "100%";
+        navLinks.style.left = "0";
+        navLinks.style.width = "100%";
+        navLinks.style.backgroundColor = "white";
+        navLinks.style.alignItems = "flex-start";
+
+        links.forEach((link) => {
+          link.style.padding = "12px 15px";
+        });
+      });
+    </script>
+    <script src="products-data.js"></script>
+    <script src="productScript.js"></script>
+  </body>
+</html>

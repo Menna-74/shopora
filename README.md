@@ -1,0 +1,1 @@
+https://shopora-marketplace.netlify.app/
